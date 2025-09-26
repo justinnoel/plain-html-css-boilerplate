@@ -1,0 +1,79 @@
+:root {
+	--color-body: #333;
+	--color-primary: #f2454e;
+	--color-secondary: #34757d;
+	/* Using Bootstrap Breakpoints */
+	--breakpoint-sm: 576px;
+	--breakpoint-md: 768px;
+	--breakpoint-lg: 992px;
+	--breakpoint-xl: 1200px;
+	--breakpoint-xxl: 1400px;
+}
+
+/* 
+==================================================
+Typography
+==================================================
+*/
+::selection {
+	background: var(--color-primary);
+	color: #fff;
+}
+
+html {
+	/* 62.5% of 16px default is 10px */
+	font-size: 62.5%;
+}
+
+body {
+	font-family:
+		system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif,
+		"Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+	color: var(--color-body);
+	font-size: 2.4rem;
+}
+
+h1,
+h2,
+h3 {
+	color: var(--color-headings);
+	margin-bottom: 1rem;
+	line-height: 1.1;
+}
+
+h1 {
+	font-size: 6.4rem;
+}
+
+h2 {
+	font-size: 4.8rem;
+}
+
+h3 {
+	font-size: 4rem;
+	font-weight: 500;
+}
+
+/* breakpoint-md */
+@media (min-width: 768px) {
+	body {
+		font-size: 1.8rem;
+	}
+
+	h1 {
+		font-size: 4.8rem;
+	}
+
+	h2 {
+		font-size: 3.2rem;
+	}
+
+	h3 {
+		font-size: 2.4rem;
+	}
+}
+
+.container {
+	max-width: var(--breakpoint-lg);
+	margin: 0 auto;
+}
