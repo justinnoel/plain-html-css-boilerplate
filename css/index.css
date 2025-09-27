@@ -2,7 +2,6 @@
 	--color-body: #333;
 	--color-primary: #f2454e;
 	--color-secondary: #34757d;
-	/* Using Bootstrap Breakpoints */
 	--breakpoint-sm: 576px;
 	--breakpoint-md: 768px;
 	--breakpoint-lg: 992px;
