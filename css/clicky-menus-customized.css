@@ -5,11 +5,7 @@ svg[hidden] {
 }
 
 .site-navigation {
-	width: 86%;
-	max-width: 782px;
 	margin: 100px auto;
-	box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
-	background-color: #eee;
 	border-radius: 4px;
 }
 
@@ -19,7 +15,8 @@ svg[hidden] {
 	padding: 0;
 	list-style: none;
 }
-@media (min-width: 540px) {
+
+@media (min-width: 576px) {
 	.clicky-menu {
 		display: flex;
 	}
@@ -31,7 +28,7 @@ svg[hidden] {
 	margin: 0.25em;
 	padding: 1em;
 	background: transparent;
-	color: #000;
+	color: var(--color-body);
 	font-family: inherit;
 	text-decoration: none;
 	border-radius: 3px;
@@ -40,12 +37,13 @@ svg[hidden] {
 .clicky-menu a:hover,
 .clicky-menu button:hover {
 	background: #fff;
+	color: var(--color-primary);
 }
 
 .clicky-menu a:focus,
 .clicky-menu button:focus {
-	outline: 0.125em dotted purple;
-	outline-offset: -0.125em;
+	color: var(--color-primary);
+	outline: none;
 }
 
 /* Top Level Items */
@@ -92,11 +90,11 @@ svg[hidden] {
 	margin-top: 0.25em;
 	padding: 0;
 	list-style: none;
-	background-color: #eee;
+	background-color: #fff;
 	border-radius: 3px;
 }
 
-@media (min-width: 540px) {
+@media (min-width: 576px) {
 	.clicky-menu ul {
 		box-shadow: 2px 4px 4px rgba(0, 0, 0, 0.2);
 		transform: translateY(1em);
@@ -123,7 +121,7 @@ svg[hidden] {
 	flex: 0 0 auto;
 }
 
-@media (min-width: 540px) {
+@media (min-width: 576px) {
 	.clicky-menu ul[aria-hidden="false"] {
 		position: absolute;
 		width: auto;
@@ -138,7 +136,7 @@ svg[hidden] {
 	padding-top: 0.375em;
 	padding-bottom: 0.375em;
 }
-@media (min-width: 540px) {
+@media (min-width: 576px) {
 	.clicky-menu ul a {
 		padding: 0.375em 1em;
 		white-space: nowrap;
