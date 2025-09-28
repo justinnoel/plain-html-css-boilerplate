@@ -5,7 +5,6 @@ svg[hidden] {
 }
 
 .site-navigation {
-	margin: 100px auto;
 	border-radius: 4px;
 }
 
@@ -24,7 +23,8 @@ svg[hidden] {
 
 /* General Link & Button Styles */
 .clicky-menu a,
-.clicky-menu button {
+.clicky-menu button,
+#skip-links:focus {
 	margin: 0.25em;
 	padding: 1em;
 	background: transparent;
@@ -41,7 +41,8 @@ svg[hidden] {
 }
 
 .clicky-menu a:focus,
-.clicky-menu button:focus {
+.clicky-menu button:focus,
+#skip-links:focus {
 	color: var(--color-primary);
 	outline: none;
 }
@@ -55,7 +56,8 @@ svg[hidden] {
 }
 
 .clicky-menu > li > a,
-.clicky-menu > li > button {
+.clicky-menu > li > button,
+#skip-links:focus {
 	flex: 1 0 auto;
 	display: flex;
 	flex-wrap: wrap;

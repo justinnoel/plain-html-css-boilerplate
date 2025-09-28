@@ -76,3 +76,66 @@ h3 {
 	max-width: var(--breakpoint-lg);
 	margin: 0 auto;
 }
+
+/* 
+==================================================
+Header
+==================================================
+*/
+
+.header {
+	padding: 40px 20px;
+}
+
+#skip-or-logo {
+	display: flex;
+	justify-content: center;
+}
+
+.header__brand {
+	display: flex;
+	justify-content: center;
+}
+
+.header__brand img {
+	width: 75vw;
+}
+
+/* Hide skip link when it's not focused */
+#skip-links:not(:focus) {
+	height: 0px;
+	overflow: hidden;
+	white-space: nowrap;
+	width: 0px;
+}
+
+#skip-links:focus {
+	width: 100%;
+	color: var(--color-primary);
+}
+
+#skip-links:focus + a {
+	opacity: 0;
+}
+
+@media screen and (min-width: 768px) {
+	.header {
+		display: flex;
+		justify-content: space-between;
+		padding: 10px 20px;
+	}
+
+	.skip-or-logo {
+		flex-shrink: 1;
+	}
+}
+
+/* 
+==================================================
+Main Content
+==================================================
+*/
+
+#main-content {
+	margin-top: 1800px;
+}
