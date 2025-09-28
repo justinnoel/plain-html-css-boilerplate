@@ -85,11 +85,13 @@ Header
 
 .header {
 	padding: 40px 20px;
+	position: relative;
 }
 
 #skip-or-logo {
 	display: flex;
-	justify-content: center;
+	justify-content: space-between;
+	align-content: center;
 }
 
 .header__brand {
@@ -101,12 +103,18 @@ Header
 	width: 75vw;
 }
 
+.header__menu-btn {
+	cursor: pointer;
+	align-self: center;
+}
+
 /* Hide skip link when it's not focused */
 #skip-links:not(:focus) {
 	height: 0px;
 	overflow: hidden;
 	white-space: nowrap;
 	width: 0px;
+	flex-shrink: 1;
 }
 
 #skip-links:focus {
@@ -128,6 +136,10 @@ Header
 	.skip-or-logo {
 		flex-shrink: 1;
 	}
+
+	.header__menu-btn {
+		display: none;
+	}
 }
 
 /* 
@@ -138,4 +150,38 @@ Main Content
 
 #main-content {
 	margin-top: 1800px;
+}
+
+/* 
+==================================================
+Icons
+==================================================
+*/
+
+.icon {
+	width: 42px;
+	height: 42px;
+}
+
+/* 
+==================================================
+Site-Navigation
+==================================================
+*/
+.site-navigation {
+	max-height: 0;
+	opacity: 0;
+	transition: all 0.3s;
+}
+
+.site-navigation.site-navigation--expanded {
+	max-height: 100%;
+	opacity: 1;
+}
+
+@media (min-width: 768px) {
+	.site-navigation {
+		max-height: 100%;
+		opacity: 1;
+	}
 }

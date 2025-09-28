@@ -1,10 +1,27 @@
-<header class="header container">
+<header class="header container collapsible">
 	<div id="skip-or-logo">
-		<a id="skip-links" href="#main-content">Skip to Content</a>
+		<a id="skip-links" class="" href="#main-content">Skip to Content</a>
 		<a class="header__brand" href="#"
 			><img src="images/logo.svg" alt=""></a
 		>
+		<svg
+			id="menu-btn"
+			class="icon header__menu-btn"
+			xmlns="http://www.w3.org/2000/svg"
+			fill="none"
+			viewBox="0 0 24 24"
+			stroke-width="1.5"
+			stroke="currentColor"
+			class="size-6"
+		>
+			<path
+				stroke-linecap="round"
+				stroke-linejoin="round"
+				d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"
+			/>
+		</svg>
 	</div>
+
 	<!-- SVG used in Clicky Menus  -->
 	<svg xmlns="http://www.w3.org/2000/svg" hidden>
 		<symbol
@@ -24,7 +41,7 @@
 	</svg>
 
 	<nav id="site-navigation" class="site-navigation" aria-label="Menu">
-		<ul id="main-menu" class="main-menu clicky-menu no-js">
+		<ul id="main-menu" class="main-menu clicky-menu no-js ">
 			<li>
 				<a href="#">Home</a>
 			</li>
