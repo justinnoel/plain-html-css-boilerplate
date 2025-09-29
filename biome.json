@@ -6,7 +6,17 @@
 		"useIgnoreFile": false
 	},
 	"files": {
-		"ignoreUnknown": false
+		"ignoreUnknown": false,
+		"includes": [
+			"**",
+			"!**/js/clicky-menus.js",
+			"!**/css/clicky-menus.css",
+			"!**/*.svg",
+			"!**/TODO",
+			"!**/LICENSE*",
+			"!**/*.yaml",
+			"!**/*.md"
+		]
 	},
 	"formatter": {
 		"enabled": true,

@@ -4,7 +4,8 @@
 	"description": "",
 	"main": "index.js",
 	"scripts": {
-		"test": "echo \"Error: no test specified\" && exit 1"
+		"lint": "npx @biomejs/biome lint --verbose",
+		"format": "npx @biomejs/biome format --write --verbose",
 	},
 	"keywords": [],
 	"author": "",
