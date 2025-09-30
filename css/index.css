@@ -103,9 +103,21 @@ Header
 	width: 75vw;
 }
 
+.header__brand:focus {
+	outline: 1px solid var(--color-primary);
+}
+
 .header__menu-btn {
+	background: none;
+	border: none;
 	cursor: pointer;
 	align-self: center;
+	outline: none;
+}
+
+.header__menu-btn:focus {
+	color: var(--color-primary);
+	outline: 1px solid var(--color-primary);
 }
 
 /* Hide skip link when it's not focused */
@@ -169,6 +181,10 @@ Site-Navigation
 ==================================================
 */
 .site-navigation {
+	display: none;
+}
+
+.site-navigation {
 	max-height: 0;
 	opacity: 0;
 	transition: all 0.3s;
@@ -177,11 +193,13 @@ Site-Navigation
 .site-navigation.site-navigation--expanded {
 	max-height: 100%;
 	opacity: 1;
+	display: block;
 }
 
 @media (min-width: 768px) {
 	.site-navigation {
 		max-height: 100%;
 		opacity: 1;
+		display: block;
 	}
 }
