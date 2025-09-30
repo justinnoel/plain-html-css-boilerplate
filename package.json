@@ -5,7 +5,7 @@
 	"main": "index.js",
 	"scripts": {
 		"lint": "npx @biomejs/biome lint --verbose",
-		"format": "npx @biomejs/biome format --write --verbose",
+		"format": "npx @biomejs/biome format --write --verbose"
 	},
 	"keywords": [],
 	"author": "",
