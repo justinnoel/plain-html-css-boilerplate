@@ -1,4 +1,6 @@
-// Manages the menu button and navigation.
+/* 
+	Manage the menu button and navigation.
+*/
 (() => {
 	const menuBtn = document.getElementById("menu-btn");
 	const siteNavigation = document.getElementById("site-navigation");
@@ -40,8 +42,12 @@
 	});
 })();
 
-// Manage the carousel
-(() => {
+/* 
+	Manage the carousel
+	NOTE: scrollend is not available reliably
+*/
+
+(async () => {
 	const SELECTORS = {
 		CAROUSEL: ".carousel",
 		CAROUSEL_ITEMS: ".carousel__items",
@@ -52,7 +58,56 @@
 		BACKWARD: "backward",
 	};
 
-	function scrollCarousel({ carouselEl, direction }) {
+	function manageButtons({ carouselEl }) {
+		const carouselItemsEl = carouselEl.querySelector(SELECTORS.CAROUSEL_ITEMS);
+
+		if (!carouselItemsEl || carouselItemsEl.childElementCount === 0) {
+			return;
+		}
+		const backwardBtn = carouselEl.querySelector(
+			`[data-carousel-direction="${DIRECTIONS.BACKWARD}"]`,
+		);
+		const forwardBtn = carouselEl.querySelector(
+			`[data-carousel-direction="${DIRECTIONS.FORWARD}"]`,
+		);
+
+		backwardBtn.disabled = carouselItemsEl.scrollLeft === 0 ? true : null;
+		forwardBtn.disabled =
+			carouselItemsEl.scrollLeft === carouselItemsEl.scrollLeftMax
+				? true
+				: null;
+	}
+
+	async function waitForScrollEnd(element) {
+		return new Promise((resolve) => {
+			let lastScrollLeft = element.scrollLeft;
+
+			let samePositionCount = 0;
+
+			function checkScrollPosition() {
+				const currentScrollLeft = element.scrollLeft;
+
+				if (currentScrollLeft === lastScrollLeft) {
+					samePositionCount++;
+					// If position hasn't changed for 10 frames, consider it done
+					// A fairly long time is needed due to smooth scrolling.
+					if (samePositionCount >= 10) {
+						resolve();
+						return;
+					}
+				} else {
+					samePositionCount = 0;
+				}
+
+				lastScrollLeft = currentScrollLeft;
+				requestAnimationFrame(checkScrollPosition);
+			}
+
+			requestAnimationFrame(checkScrollPosition);
+		});
+	}
+
+	async function scrollCarousel({ carouselEl, direction }) {
 		const carouselItemsEl = carouselEl.querySelector(SELECTORS.CAROUSEL_ITEMS);
 
 		if (!carouselItemsEl || carouselItemsEl.childElementCount === 0) {
@@ -72,9 +127,11 @@
 			left: boundedPosition,
 			behavior: "smooth",
 		});
+
+		await waitForScrollEnd(carouselItemsEl);
 	}
 
-	function handleCarouselClick(event) {
+	async function handleCarouselClick(event) {
 		const target = event.target;
 		const direction = target.dataset.carouselDirection;
 
@@ -84,12 +141,14 @@
 
 		const carousel = target.closest(SELECTORS.CAROUSEL);
 		if (carousel) {
-			scrollCarousel({ carouselEl: carousel, direction });
+			await scrollCarousel({ carouselEl: carousel, direction });
+			manageButtons({ carouselEl: carousel });
 		}
 	}
 
 	function initCarousels() {
 		const carousels = document.querySelectorAll(SELECTORS.CAROUSEL);
+
 		carousels.forEach((carousel) => {
 			carousel.addEventListener("click", handleCarouselClick);
 		});
