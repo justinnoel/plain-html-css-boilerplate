@@ -14,3 +14,4 @@ See more details in this [article](https://css-tricks.com/in-praise-of-the-unamb
 
 https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_overflow/CSS_carousels#carousel_layout_with_flexbox
 
+If more functionality is needed, consider using [Flickity](https://flickity.metafizzy.co/). However, need to determine if using for a non-profit and not charging a fee qualifies for the OSS license.
