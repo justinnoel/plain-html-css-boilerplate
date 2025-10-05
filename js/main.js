@@ -58,26 +58,28 @@
 		BACKWARD: "backward",
 	};
 
-	function manageButtons({ carouselEl }) {
-		const carouselItemsEl = carouselEl.querySelector(SELECTORS.CAROUSEL_ITEMS);
+	function manageButtons({ carousel }) {
+		const carouselItems = carousel.querySelector(SELECTORS.CAROUSEL_ITEMS);
+		const maxScroll = carouselItems.scrollWidth - carouselItems.clientWidth;
 
-		if (!carouselItemsEl || carouselItemsEl.childElementCount === 0) {
+		if (!carouselItems || carouselItems.childElementCount === 0) {
 			return;
 		}
-		const backwardBtn = carouselEl.querySelector(
+		const backwardBtn = carousel.querySelector(
 			`[data-carousel-direction="${DIRECTIONS.BACKWARD}"]`,
 		);
-		const forwardBtn = carouselEl.querySelector(
+		const forwardBtn = carousel.querySelector(
 			`[data-carousel-direction="${DIRECTIONS.FORWARD}"]`,
 		);
 
-		backwardBtn.disabled = carouselItemsEl.scrollLeft === 0 ? true : null;
-		forwardBtn.disabled =
-			carouselItemsEl.scrollLeft === carouselItemsEl.scrollLeftMax
-				? true
-				: null;
+		backwardBtn.disabled = carouselItems.scrollLeft === 0 ? true : null;
+		forwardBtn.disabled = carouselItems.scrollLeft === maxScroll ? true : null;
 	}
 
+	/*	Scrollend is not reliable on all browsers. 
+			Instead, wait for a determination that scrolling
+			is no longer incrementing.
+	*/
 	async function waitForScrollEnd(element) {
 		return new Promise((resolve) => {
 			let lastScrollLeft = element.scrollLeft;
@@ -89,9 +91,9 @@
 
 				if (currentScrollLeft === lastScrollLeft) {
 					samePositionCount++;
-					// If position hasn't changed for 10 frames, consider it done
+					// If position hasn't changed for 3 frames, consider it done
 					// A fairly long time is needed due to smooth scrolling.
-					if (samePositionCount >= 10) {
+					if (samePositionCount >= 3) {
 						resolve();
 						return;
 					}
@@ -107,50 +109,61 @@
 		});
 	}
 
-	async function scrollCarousel({ carouselEl, direction }) {
-		const carouselItemsEl = carouselEl.querySelector(SELECTORS.CAROUSEL_ITEMS);
+	function scrollCarousel({ carousel, direction }) {
+		const carouselItems = carousel.querySelector(SELECTORS.CAROUSEL_ITEMS);
 
-		if (!carouselItemsEl || carouselItemsEl.childElementCount === 0) {
+		if (!carouselItems || carouselItems.childElementCount === 0) {
 			return;
 		}
 
 		const scrollMultiplier = direction === DIRECTIONS.FORWARD ? 1 : -1;
 		const itemWidth =
-			carouselItemsEl.scrollWidth / carouselItemsEl.childElementCount;
+			carouselItems.scrollWidth / carouselItems.childElementCount;
 		const scrollAmount = scrollMultiplier * itemWidth;
-		const newScrollPosition = carouselItemsEl.scrollLeft + scrollAmount;
+		const newScrollPosition = carouselItems.scrollLeft + scrollAmount;
 
-		const maxScroll = carouselItemsEl.scrollWidth - carouselItemsEl.clientWidth;
+		const maxScroll = carouselItems.scrollWidth - carouselItems.clientWidth;
 		const boundedPosition = Math.max(0, Math.min(newScrollPosition, maxScroll));
 
-		carouselItemsEl.scrollTo({
+		carouselItems.scrollTo({
 			left: boundedPosition,
 			behavior: "smooth",
 		});
-
-		await waitForScrollEnd(carouselItemsEl);
 	}
 
 	async function handleCarouselClick(event) {
 		const target = event.target;
-		const direction = target.dataset.carouselDirection;
-
-		if (!direction) {
-			return;
-		}
-
 		const carousel = target.closest(SELECTORS.CAROUSEL);
+
 		if (carousel) {
-			await scrollCarousel({ carouselEl: carousel, direction });
-			manageButtons({ carouselEl: carousel });
+			const direction = target.dataset.carouselDirection;
+
+			if (!direction) {
+				return;
+			}
+
+			scrollCarousel({ carousel: carousel, direction });
 		}
+	}
+
+	async function handleCarouselScroll(event) {
+		const target = event.target;
+
+		await waitForScrollEnd(target);
+
+		const carousel = target.parentElement;
+
+		manageButtons({ carousel });
 	}
 
 	function initCarousels() {
 		const carousels = document.querySelectorAll(SELECTORS.CAROUSEL);
 
 		carousels.forEach((carousel) => {
+			const carouselItems = carousel.querySelector(SELECTORS.CAROUSEL_ITEMS);
+
 			carousel.addEventListener("click", handleCarouselClick);
+			carouselItems.addEventListener("scroll", handleCarouselScroll);
 		});
 	}
 
