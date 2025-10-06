@@ -5,6 +5,7 @@
 	==================================================
 	*/
 	--color-body: #333;
+	--color-border: #ccc;
 	--color-primary-h: 214;
 	--color-primary-s: 100%;
 	--color-primary-l: 57%;
@@ -817,5 +818,48 @@ Callouts
 	.callout .btn {
 		justify-self: start;
 		margin: 0 2rem;
+	}
+}
+
+/* 
+==================================================
+Inputs
+==================================================
+*/
+
+.input {
+	padding: 1.5rem 3.5rem;
+	font-size: 2rem;
+	color: var(--color-headings);
+	outline: 0;
+	border: 1px solid var(--color-border);
+	border-radius: var(--border-radius);
+}
+
+::placeholder {
+	color: #cdcbd7;
+}
+
+.input-group {
+	display: flex;
+	align-items: center;
+	border: 1px solid var(--color-border);
+	border-radius: var(--border-radius);
+}
+
+.input-group .input {
+	flex-grow: 1;
+	width: 0;
+	padding: 1.5rem 2rem;
+	border: 0;
+}
+
+.input-group .btn {
+	margin: 4px;
+}
+
+@media screen and (min-width: 1024px) {
+	.input {
+		font-size: 1.5rem;
 	}
 }
