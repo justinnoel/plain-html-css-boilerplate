@@ -1,12 +1,78 @@
 :root {
+	/* 
+	==================================================
+	Colors
+	==================================================
+	*/
 	--color-body: #333;
-	--color-primary: #f2454e;
-	--color-secondary: #34757d;
+	--color-primary-h: 214;
+	--color-primary-s: 100%;
+	--color-primary-l: 57%;
+	--color-primary-a: 100%;
+	--color-primary: hsla(
+		var(--color-primary-h),
+		var(--color-primary-s),
+		var(--color-primary-l),
+		var(--color-primary-a)
+	);
+	--color-primary-light: hsla(
+		var(--color-primary-h),
+		var(--color-primary-s),
+		var(--color-primary-l),
+		85%
+	);
+
+	--color-secondary-h: 189;
+	--color-secondary-s: 100%;
+	--color-secondary-l: 50%;
+	--color-secondary-a: 100%;
+	--color-secondary: hsla(
+		var(--color-secondary-h),
+		var(--color-secondary-s),
+		var(--color-secondary-l),
+		var(--color-secondary-a)
+	);
+	--color-secondary-light: hsla(
+		var(--color-secondary-h),
+		var(--color-secondary-s),
+		var(--color-secondary-l),
+		85%
+	);
+
+	--color-accent-h: 12;
+	--color-accent-s: 100%;
+	--color-accent-l: 50%;
+	--color-accent-a: 100%;
+	--color-accent: hsla(
+		var(--color-accent-h),
+		var(--color-accent-s),
+		var(--color-accent-l),
+		var(--color-accent-a)
+	);
+	--color-accent-light: hsla(
+		var(--color-accent-h),
+		var(--color-accent-s),
+		var(--color-accent-l),
+		85%
+	);
+
+	/* 
+	==================================================
+	Breakpoints
+	==================================================
+	*/
 	--breakpoint-sm: 576px;
 	--breakpoint-md: 768px;
 	--breakpoint-lg: 992px;
 	--breakpoint-xl: 1200px;
 	--breakpoint-xxl: 1400px;
+
+	/* 
+	==================================================
+	General
+	==================================================
+	*/
+	--border-radius: 30px;
 }
 
 /* 
@@ -101,6 +167,127 @@ Container
 
 /* 
 ==================================================
+Icons
+==================================================
+*/
+
+.icon {
+	width: 42px;
+	height: 42px;
+}
+
+/* 
+==================================================
+Site-Navigation
+==================================================
+*/
+.site-navigation {
+	display: none;
+}
+
+.site-navigation {
+	max-height: 0;
+	opacity: 0;
+	transition: all 0.3s;
+}
+
+.site-navigation.site-navigation--expanded {
+	display: block;
+	max-height: 100%;
+	opacity: 1;
+}
+
+@media (min-width: 768px) {
+	.site-navigation {
+		display: block;
+		max-height: 100%;
+		opacity: 1;
+	}
+}
+
+/* 
+==================================================
+Buttons
+==================================================
+*/
+
+.btn {
+	padding: 2rem 4vh;
+	margin: 1rem 0;
+	font-size: 1.8rem;
+	font-weight: 600;
+	text-align: center;
+	text-transform: uppercase;
+	white-space: nowrap;
+	cursor: pointer;
+	outline: 0;
+	border: 0;
+	border-radius: 40px;
+}
+
+.btn--primary {
+	color: #fff;
+	background: var(--color-primary);
+}
+
+.btn--primary:hover {
+	background: var(--color-primary-light);
+}
+
+.btn--secondary {
+	color: #fff;
+	background: var(--color-secondary);
+}
+
+.btn--secondary:hover {
+	background: var(--color-secondary-light);
+}
+
+.btn--accent {
+	color: #fff;
+	background: var(--color-accent);
+}
+
+.btn--accent:hover {
+	background: var(--color-accent-light);
+}
+
+.btn--block {
+	display: inline-block;
+	width: 100%;
+}
+
+.btn--stretched {
+	padding-right: 6rem;
+	padding-left: 6rem;
+}
+
+.btn--outline {
+	color: var(--color-body);
+	background: #fff;
+	border: 2px solid var(--color-body);
+}
+
+.btn--outline:hover {
+	color: #fff;
+	background: var(--color-body);
+}
+
+.btn .icon {
+	width: 2rem;
+	height: 2rem;
+	margin-right: 1rem;
+	vertical-align: middle;
+}
+
+@media screen and (min-width: 1024px) {
+	.btn {
+		font-size: 1.5rem;
+	}
+}
+
+/* 
+==================================================
 Header
 ==================================================
 */
@@ -184,46 +371,6 @@ Main Content
 
 #main-content {
 	margin-top: 1800px;
-}
-
-/* 
-==================================================
-Icons
-==================================================
-*/
-
-.icon {
-	width: 42px;
-	height: 42px;
-}
-
-/* 
-==================================================
-Site-Navigation
-==================================================
-*/
-.site-navigation {
-	display: none;
-}
-
-.site-navigation {
-	max-height: 0;
-	opacity: 0;
-	transition: all 0.3s;
-}
-
-.site-navigation.site-navigation--expanded {
-	display: block;
-	max-height: 100%;
-	opacity: 1;
-}
-
-@media (min-width: 768px) {
-	.site-navigation {
-		display: block;
-		max-height: 100%;
-		opacity: 1;
-	}
 }
 
 /* 
