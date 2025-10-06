@@ -15,8 +15,8 @@ Typography
 ==================================================
 */
 ::selection {
-	background: var(--color-primary);
 	color: #fff;
+	background: var(--color-primary);
 }
 
 html {
@@ -25,20 +25,20 @@ html {
 }
 
 body {
+	margin: 0;
 	font-family:
 		system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif,
 		"Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
-	color: var(--color-body);
 	font-size: 2.4rem;
-	margin: 0;
+	color: var(--color-body);
 }
 
 h1,
 h2,
 h3 {
-	color: var(--color-headings);
 	margin-bottom: 1rem;
 	line-height: 1.1;
+	color: var(--color-headings);
 }
 
 h1 {
@@ -88,9 +88,9 @@ https://www.joshwcomeau.com/snippets/react-components/visually-hidden/
 	width: 1px;
 	height: 1px;
 	overflow: hidden;
+	white-space: nowrap;
 	clip: rect(0 0 0 0); /* Legacy property for Internet Explorer */
 	clip-path: inset(50%);
-	white-space: nowrap;
 }
 
 /* 
@@ -100,14 +100,14 @@ Header
 */
 
 .header {
-	padding: 40px 20px;
 	position: relative;
+	padding: 40px 20px;
 }
 
 #skip-or-logo {
 	display: flex;
-	justify-content: space-between;
 	align-content: center;
+	justify-content: space-between;
 }
 
 .header__brand {
@@ -124,11 +124,11 @@ Header
 }
 
 .header__menu-btn {
+	align-self: center;
+	cursor: pointer;
+	outline: none;
 	background: none;
 	border: none;
-	cursor: pointer;
-	align-self: center;
-	outline: none;
 }
 
 .header__menu-btn:focus {
@@ -138,11 +138,11 @@ Header
 
 /* Hide skip link when it's not focused */
 #skip-links:not(:focus) {
+	flex-shrink: 1;
+	width: 0px;
 	height: 0px;
 	overflow: hidden;
 	white-space: nowrap;
-	width: 0px;
-	flex-shrink: 1;
 }
 
 #skip-links:focus {
@@ -207,16 +207,16 @@ Site-Navigation
 }
 
 .site-navigation.site-navigation--expanded {
+	display: block;
 	max-height: 100%;
 	opacity: 1;
-	display: block;
 }
 
 @media (min-width: 768px) {
 	.site-navigation {
+		display: block;
 		max-height: 100%;
 		opacity: 1;
-		display: block;
 	}
 }
 
@@ -229,30 +229,30 @@ Based on https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_overflow/CSS_carou
 */
 
 .carousel {
-	align-items: center;
-	display: flex;
-	height: 300px;
-	justify-content: center;
 	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: 300px;
 	overflow: clip;
 }
 
 .carousel__items {
+	position: absolute;
+	top: 0;
 	display: flex;
+	width: 100vw;
 	height: 300px;
+	padding: 0;
 	margin: 0;
 	overflow-x: scroll;
-	padding: 0;
-	position: absolute;
 	scroll-snap-type: x mandatory;
-	top: 0;
-	width: 100vw;
 }
 
 .carousel__item {
 	flex: 0 0 100%;
-	list-style-type: none;
 	padding: 20px;
+	list-style-type: none;
 	scroll-snap-align: center;
 }
 
@@ -261,24 +261,24 @@ Based on https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_overflow/CSS_carou
 }
 
 .carousel__controls {
+	z-index: 10;
 	display: flex;
 	justify-content: space-between;
-	padding: 0 10px;
 	width: 100%;
-	z-index: 10;
+	padding: 0 10px;
 }
 
 .carousel__controls button {
-	align-items: center;
-	background: #fff;
-	border-radius: 50%;
-	border: none;
 	display: flex;
+	align-items: center;
 	justify-content: center;
-	min-height: 44px;
 	min-width: 44px;
-	opacity: 0.7;
+	min-height: 44px;
 	padding: 0;
+	background: #fff;
+	border: none;
+	border-radius: 50%;
+	opacity: 0.7;
 }
 
 .carousel__controls button:hover {
@@ -290,6 +290,6 @@ Based on https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_overflow/CSS_carou
 }
 
 .carousel__controls img {
-	height: 32px;
 	width: 32px;
+	height: 32px;
 }
