@@ -663,3 +663,27 @@ Icons
 	background: #f3f9fa;
 	border-radius: 100%;
 }
+
+/* 
+==================================================
+Media Objects
+
+https://developer.mozilla.org/en-US/docs/Web/CSS/Layout_cookbook/Media_objects
+==================================================
+*/
+.media {
+	display: flex;
+	margin-bottom: 4rem;
+}
+
+.media__title {
+	margin-top: 0;
+}
+
+.media__body {
+	margin: 0 2rem;
+}
+
+.media__image {
+	margin-top: 1rem;
+}
