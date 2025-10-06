@@ -463,3 +463,15 @@ Cards
 .card--primary .badge--primary {
 	background: #126be4;
 }
+
+/* Lists */
+
+.list {
+	padding-left: 0;
+	list-style: none;
+}
+
+.list--inline .list__item {
+	display: inline-block;
+	margin-right: 2rem;
+}
