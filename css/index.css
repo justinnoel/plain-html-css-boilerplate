@@ -31,6 +31,7 @@ body {
 		"Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
 	font-size: 2.4rem;
 	color: var(--color-body);
+	word-break: break-word;
 }
 
 h1,
@@ -38,7 +39,7 @@ h2,
 h3 {
 	margin-bottom: 1rem;
 	line-height: 1.1;
-	color: var(--color-headings);
+	color: var(--color-body);
 }
 
 h1 {
@@ -73,11 +74,6 @@ h3 {
 	}
 }
 
-.container {
-	max-width: var(--breakpoint-lg);
-	margin: 0 auto;
-}
-
 /* 
 Make text available to screen readers but not displayed
 
@@ -91,6 +87,16 @@ https://www.joshwcomeau.com/snippets/react-components/visually-hidden/
 	white-space: nowrap;
 	clip: rect(0 0 0 0); /* Legacy property for Internet Explorer */
 	clip-path: inset(50%);
+}
+
+/* 
+==================================================
+Container
+==================================================
+*/
+.container {
+	max-width: var(--breakpoint-lg);
+	margin: 0 auto;
 }
 
 /* 
@@ -292,4 +298,96 @@ Based on https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_overflow/CSS_carou
 .carousel__controls img {
 	width: 32px;
 	height: 32px;
+}
+
+/* 
+==================================================
+Blocks
+==================================================
+*/
+.block {
+	--padding-vertical: 6rem;
+	padding: var(--padding-vertical) 2rem;
+}
+
+.block__header {
+	margin-bottom: 4rem;
+	text-align: center;
+}
+
+.block__heading {
+	margin-top: 0;
+}
+
+.block--dark {
+	color: #ccc;
+	background: var(--color-body);
+}
+
+.block--dark .block__heading {
+	color: #fff;
+}
+
+.block--skewed-right {
+	padding-bottom: calc(var(--padding-vertical) + 4rem);
+	/* bennettfeely.com/clippy/ */
+	clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 90%);
+}
+
+.block--skewed-left {
+	padding-bottom: calc(var(--padding-vertical) + 4rem);
+	clip-path: polygon(0% 0%, 100% 0%, 100% 90%, 0% 100%);
+}
+
+/* 
+==================================================
+Grids
+==================================================
+*/
+.grid {
+	display: grid;
+}
+
+@media screen and (min-width: 768px) {
+	.grid--1x2 {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+@media screen and (min-width: 1024px) {
+	.grid--1x3 {
+		grid-template-columns: repeat(3, 1fr);
+	}
+}
+
+/* 
+==================================================
+Hero
+==================================================
+*/
+.hero__tagline {
+	margin: 2rem 0 5rem;
+	font-size: 2rem;
+	color: #fff;
+	letter-spacing: 1px;
+}
+
+.hero__content .btn {
+	color: #fff;
+}
+
+.hero__image {
+	width: 100%;
+	margin-top: 5rem;
+}
+
+@media screen and (min-width: 768px) {
+	.hero {
+		padding-top: 0;
+	}
+
+	.hero__content {
+		align-self: center;
+		text-align: left;
+	}
 }
