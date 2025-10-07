@@ -1,4 +1,4 @@
-# ruby-for-good-plain-html-css
+# plain-html-css-boilerplate
 
 ## Breakpoints
 
